@@ -163,7 +163,7 @@ page with usage, description, options, and example output.
 
 ### recon
 
-- [`portscan`](portscan): TCP port scan (connect/banner/version)
+- [`portscan`](portscan): TCP port scan (connect/banner/version, or SYN with -s)
 - [`hostscan`](hostscan): ICMP ping sweep (default: local /24)
 - [`arpscan`](arpscan): ARP sweep (default: local /24; works even if ICMP is blocked)
 - [`nbtscan`](nbtscan): NetBIOS node status sweep (default: local /24, no credentials)
@@ -222,13 +222,17 @@ page with usage, description, options, and example output.
 - [`mount`](mount): Export the SD card to the host as a USB drive
 - [`unmount`](unmount): Stop exporting the SD card and reclaim it
 - [`clear`](clear): Clear the terminal screen
+- [`exit`](exit): Close the terminal (USB detaches); the device and background tasks keep running
 - [`reboot`](reboot): Restart the device
 
 ## Honesty notes and known limitations
 
-- All scanning is **TCP connect / application-layer**; there is no raw SYN
-  scanning or packet-level spoofing beyond what's explicitly described above
-  (ARP frames, DNS forgery, LLMNR/NBT-NS frames, Ethernet/802.11 capture).
+- Scanning is **TCP connect / application-layer** by default. `portscan -s`
+  adds a half-open **SYN scan** over an lwIP raw socket: it reports open
+  ports and counts closed (RST) and filtered (no reply), with no banner or
+  version detection. Beyond that there is no packet-level spoofing other
+  than what's explicitly described above (ARP frames, DNS forgery,
+  LLMNR/NBT-NS frames, Ethernet/802.11 capture).
 - Protocol implementations for SMB2 (incl. SRVSVC share enumeration), LDAP
   (BER/ASN.1), Kerberos (DER/ASN.1) and SOCKS5 are hand-written against the
   public specs to the minimum needed here, not full client stacks. They

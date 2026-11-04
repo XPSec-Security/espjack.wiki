@@ -67,4 +67,5 @@
 - [mount](mount)
 - [unmount](unmount)
 - [clear](clear)
+- [exit](exit)
 - [reboot](reboot)
