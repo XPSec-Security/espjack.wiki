@@ -42,9 +42,10 @@ guidance is to use a dedicated WiFi-attack tool (such as Bruce) for those.
    automatically on every boot (after a 3 second `Ctrl+C` cancel window).
    This is meant for a device that is plugged in and left behind.
 4. `help` lists every command grouped by category. `<command> -h` (or
-   `help <command>`) prints that command's full manual: description,
-   options or subcommands, and example output. This wiki
-   mirrors that same text, one page per command (see the sidebar).
+   `help <command>`) prints that command's usage and its options or
+   subcommands. This wiki is the full documentation: a description and
+   example output for every command, one page per command (see the
+   sidebar).
 
 ## Hardware
 
@@ -152,8 +153,8 @@ pcap start sweep
 ## Command reference
 
 Run `help` on the device for the same grouped list, or `<command> -h` for
-the full manual. Every command below links to its own page with usage,
-description, options, and example output exactly as the device prints it.
+the usage and options of one command. Every command below links to its own
+page with usage, description, options, and example output.
 
 ### network
 
@@ -212,7 +213,7 @@ description, options, and example output exactly as the device prints it.
 
 ### system
 
-- [`help`](help): List all commands, or show detailed help for one
+- [`help`](help): List all commands, or show one command's usage and options
 - [`settings`](settings): Edit SD pins + network identity (hostname/MAC)
 - [`run`](run): Run CLI commands from an SD script file
 - [`delay`](delay): Pause (for scripts/autorun); Ctrl+C skips
@@ -252,7 +253,7 @@ description, options, and example output exactly as the device prints it.
 platformio.ini            PlatformIO project: board, libraries, USB build flags
 src/main.cpp              firmware entry point (USB, settings, SD card, autorun, CLI loop)
 src/config.*              /settings.json on internal flash (SD pins, hostname, MAC)
-src/cli/                  serial shell: command table, -h manuals, WireGuard config parser
+src/cli/                  serial shell: command table, -h option lists, WireGuard config parser
 src/modules/addomain/     smbclient (SMB2, NTLMv2, SRVSVC, SAMR), smbrecon, ldaprecon,
                           kerbrute, asreproast, kerberoast, shared Kerberos helpers
 src/modules/recon/        portscan, hostscan, arpscan, nbtscan, nslookup, discover,

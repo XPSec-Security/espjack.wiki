@@ -2,7 +2,7 @@
 
 Category: system
 
-Summary: List all commands, or show detailed help for one
+Summary: List all commands, or show one command's usage and options
 
 Usage:
 
@@ -15,8 +15,9 @@ Manual:
 ```
 DESCRIPTION
     With no argument, lists every command grouped by category. With a
-    command name, prints that command's manual - the same text as
-    '<command> -h'.
+    command name, prints that command's usage and its options or
+    subcommands - the same as '<command> -h'. The description and example
+    output of every command are on this wiki.
 
 EXAMPLES
     root@espjack# help
@@ -32,5 +33,5 @@ EXAMPLES
       ...
 
     root@espjack# help arpscan
-    (prints the arpscan manual)
+    (prints the arpscan usage and options)
 ```
